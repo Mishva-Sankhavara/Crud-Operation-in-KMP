@@ -1,0 +1,26 @@
+CREATE TABLE Task(
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    date TEXT
+);
+
+-- Insert a task
+insertTask:
+INSERT INTO Task(title, date)
+VALUES (?, ?);
+
+-- Select all tasks
+selectAll:
+SELECT * FROM Task
+ORDER BY id DESC;
+
+-- Delete task
+deleteTask:
+DELETE FROM Task
+WHERE id = ?;
+
+-- Update task
+updateTask:
+UPDATE Task
+SET title = ?, date = ?
+WHERE id = ?;
